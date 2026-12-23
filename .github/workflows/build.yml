@@ -1,9 +1,11 @@
-name: Build
+name: Pull request build check
 
 on:
-  push:
-    branches: [main]
   pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -13,5 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - run: npm install --no-audit --no-fund
+      - run: npm run docs:scan
       - run: npm run docs:build
