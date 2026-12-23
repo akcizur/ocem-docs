@@ -28,6 +28,10 @@ export default defineConfig({
   title: 'ShadDocs Dark',
   description: 'Minimalistická tmavá dokumentace postavená na VitePress.',
   lang: 'cs-CZ',
+  // GitHub Pages project-site path.
+  base: '/ocem-docs/',
+  // Export the complete static website to the repository-root dist/ directory.
+  outDir: '../dist',
   cleanUrls: true,
   // Vypnuto: VitePress otherwise invokes `git` to resolve the last commit
   // timestamp. This keeps the dev server working even when Git is not installed.
